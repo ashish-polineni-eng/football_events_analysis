@@ -1,0 +1,47 @@
+# Virtual environments
+vir/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE / Editor
+.vscode/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Pipenv / poetry
+Pipfile.lock
+poetry.lock
+
+# Environment variables
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Mac
+*.DS_Store
+
+# Logs
+*.log
+
+# OneDrive temporary
+~$*
+
+# Ignore compiled C extensions
+*.so
+
+# Ignore matplotlib cache
+.cache/
+
+# Optional: ignore data if you don't want to push large CSVs
+# data/

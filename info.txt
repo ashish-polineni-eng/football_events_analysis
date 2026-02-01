@@ -1,0 +1,109 @@
+How do in-match football events, player actions, and team tactical behaviors influence goal creation, match momentum, and match outcomes?
+
+
+1️⃣ Goal & xG-Like Analysis (Analytics Version)
+
+Analytical Questions:
+
+From which areas of the pitch are goals most frequently scored?
+
+How does shot distance, angle, body part, and assist type affect goal conversion rates?
+
+Which teams create high-quality chances more consistently?
+
+Techniques:
+
+Conversion rates (% goals / shots)
+
+Shot heatmaps
+
+Shot density vs goal density
+
+Zone-based xG proxy (rule-based)
+
+Output:
+
+Explainable chance-quality metrics
+
+Visual shot maps
+
+Team chance-quality profiles
+
+2️⃣ Player Impact Analysis (Without ML)
+Analytical Questions:
+
+Which players are most involved in dangerous sequences?
+
+Who contributes most to shot creation, not just scoring?
+
+Which players increase team attacking output when they are involved?
+
+Techniques:
+
+Event participation counts
+
+Pre-shot involvement analysis
+
+Shot-chain contribution
+
+Normalized per-90 metrics
+
+Output:
+
+Player impact dashboards
+
+Contribution rankings
+
+Role-based player profiles
+
+3️⃣ Team Tactical Analysis (Explainable & Visual)
+Analytical Questions:
+
+How do teams differ in style of play?
+
+Are teams more possession-oriented or direct?
+
+How do tactical choices affect goal creation?
+
+Techniques:
+
+Event distribution analysis
+
+Passing vs direct play ratios
+
+Build-up length before shots
+
+Team fingerprints (radar charts)
+
+Output:
+
+Tactical style comparisons
+
+Team profiles
+
+Style effectiveness insights
+
+4️⃣ Match Momentum Analysis (Time-Based Analytics)
+Analytical Questions:
+
+How does match tempo change before goals?
+
+Do teams increase attacking actions before scoring?
+
+How does momentum differ between winning and losing teams?
+
+Techniques:
+
+Rolling event counts
+
+Time-window analysis (last 5–10 minutes)
+
+xG-proxy flow over time
+
+Output:
+
+Momentum charts
+
+Pre-goal activity patterns
+
+Game-state behavior insights
