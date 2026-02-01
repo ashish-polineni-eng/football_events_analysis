@@ -33,6 +33,8 @@ def player_shooting_impact(shots_df):
         - goals: sum of is_goal
       Sorted by total_xg descending (players contributing the most xG first).
     """
+    
+    
     impact = (
         shots_df
         .groupby("player")
@@ -41,10 +43,14 @@ def player_shooting_impact(shots_df):
             total_xg=("xg_proxy", "sum"),
             goals=("is_goal", "sum")
         )
-        .reset_index()
         .sort_values("total_xg", ascending=False)
     )
+
+    # ✅ set index name AFTER impact is created
+    impact.index.name = "player"
+
     return impact
+
 
 def finishing_efficiency(impact_df):
     """
@@ -64,33 +70,27 @@ def finishing_efficiency(impact_df):
     return impact_df.sort_values("xg_diff", ascending=False)
 # Analyze creative impact
 def player_creative_impact(shots_df):
-    """
-    Measures how players create chances for others
-    """
 
-    # Only consider shots that have a creator
-    creators_df = shots_df.dropna(subset=["player2"]).copy()
-
-    creative_impact = (
-        creators_df
-        .groupby("player2")
+    creative = (
+        shots_df
+        .query("assist_method != 0")
+        .groupby("player")
         .agg(
-            shots_created=("id_event", "count"),
-            total_xg_created=("xg_proxy", "sum"),
-            assists=("is_goal", "sum")
+            assisted_shots=("id_event", "count"),
+            total_xg_from_assists=("xg_proxy", "sum"),
+            goals_from_assists=("is_goal", "sum")
         )
-        .reset_index()
-        .rename(columns={"player2": "creator"})
-        .sort_values("total_xg_created", ascending=False)
+        .sort_values("total_xg_from_assists", ascending=False)
+    )
+    creative.index.name = "player"
+
+    creative["xg_per_assisted_shot"] = (
+        creative["total_xg_from_assists"] / creative["assisted_shots"]
     )
 
-    # Quality of chances created
-    creative_impact["xg_per_shot_created"] = (
-        creative_impact["total_xg_created"]
-        / creative_impact["shots_created"]
-    )
+    return creative
 
-    return creative_impact
+
 
 if __name__ == "__main__":
     # Script entrypoint for quick CLI-style inspection when run directly.
@@ -129,6 +129,7 @@ if __name__ == "__main__":
 
     # Creative impact
     creative_df = player_creative_impact(shots_df)
+
 
     print("\nTop players by chance creation:")
     print(creative_df.head(10))
